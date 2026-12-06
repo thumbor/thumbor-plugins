@@ -10,6 +10,12 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    groups:
+      # CodeQL fails when its init and analyze steps run different versions,
+      # and Dependabot names each SHA-pinned subpath as its own dependency.
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
   - package-ecosystem: "docker"
     directories:
       - "/thumbor_plugins/optimizers/*/tests/docker"
